@@ -1,0 +1,36 @@
+erDiagram
+    PRZEDSIEBIORCY ||--o{ FAKTURY : "wystawia (1:N)"
+    KONTRAHENCI ||--o{ FAKTURY : "płaci (1:N)"
+    PRZEDSIEBIORCY ||--o{ KOSZTY : "ponosi (1:N)"
+
+    PRZEDSIEBIORCY {
+        string ID_PRZEDSIEBIORCY PK
+        string NAZWA
+        string BRANZA
+        string FORMA_OPODATKOWANIA
+        string MIASTO
+    }
+    KONTRAHENCI {
+        string NIP PK
+        string NAZWA
+        string BRANZA
+        string MIASTO
+    }
+    FAKTURY {
+        string ID_PRZEDSIEBIORCY FK
+        string NUMER_FAKTURY
+        string NIP_KONTRAHENTA FK
+        date DATA_WYSTAWIENIA
+        date TERMIN_PLATNOSCI
+        date DATA_ZAPLATY
+        decimal KWOTA_NETTO
+        int STAWKA_VAT
+    }
+    KOSZTY {
+        string ID_PRZEDSIEBIORCY FK
+        string NUMER_DOKUMENTU
+        date DATA
+        string KATEGORIA
+        decimal KWOTA_NETTO
+        int STAWKA_VAT
+    }

@@ -1,0 +1,61 @@
+erDiagram
+    D_PRZEDSIEBIORCA ||--o{ F_FAKTURA : "wystawia (1:N)"
+    D_KONTRAHENT ||--o{ F_FAKTURA : "płaci (1:N)"
+    D_DATA ||--o{ F_FAKTURA : "wystawienie, termin, zapłata (1:N)"
+    D_PRZEDSIEBIORCA ||--o{ F_KOSZT : "ponosi (1:N)"
+    D_KATEGORIA_KOSZTU ||--o{ F_KOSZT : "klasyfikuje (1:N)"
+    D_DATA ||--o{ F_KOSZT : "data wydatku (1:N)"
+
+    D_DATA {
+        int ID_DATY PK
+        date DATA
+        int DZIEN
+        int MIESIAC
+        string NAZWA_MIESIACA
+        int KWARTAL
+        int ROK
+        string DZIEN_TYGODNIA
+    }
+    D_PRZEDSIEBIORCA {
+        int ID_PRZEDSIEBIORCY PK
+        string KOD_ZRODLOWY
+        string NAZWA
+        string BRANZA
+        string FORMA_OPODATKOWANIA
+        string MIASTO
+    }
+    D_KONTRAHENT {
+        int ID_KONTRAHENTA PK
+        string NIP
+        string NAZWA
+        string BRANZA
+        string MIASTO
+    }
+    D_KATEGORIA_KOSZTU {
+        int ID_KATEGORII PK
+        string NAZWA
+    }
+    F_FAKTURA {
+        int ID_FAKTURY PK
+        string NUMER_FAKTURY
+        int ID_PRZEDSIEBIORCY FK
+        int ID_KONTRAHENTA FK
+        int ID_DATY_WYSTAWIENIA FK
+        int ID_DATY_TERMINU FK
+        int ID_DATY_ZAPLATY FK
+        decimal KWOTA_NETTO
+        decimal KWOTA_VAT
+        decimal KWOTA_BRUTTO
+        int DNI_OPOZNIENIA
+        int CZY_PO_TERMINIE
+    }
+    F_KOSZT {
+        int ID_KOSZTU PK
+        string NUMER_DOKUMENTU
+        int ID_PRZEDSIEBIORCY FK
+        int ID_KATEGORII FK
+        int ID_DATY FK
+        decimal KWOTA_NETTO
+        decimal KWOTA_VAT
+        decimal KWOTA_BRUTTO
+    }

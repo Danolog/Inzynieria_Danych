@@ -1,0 +1,90 @@
+erDiagram
+    D_PRZEDSIEBIORCA ||--o{ F_FAKTURA : "wystawia (1:N)"
+    D_KONTRAHENT ||--o{ F_FAKTURA : "płaci (1:N)"
+    D_DATA ||--o{ F_FAKTURA : "wystawienie, termin, zapłata (1:N)"
+    D_PRZEDSIEBIORCA ||--o{ F_KOSZT : "ponosi (1:N)"
+    D_KATEGORIA_KOSZTU ||--o{ F_KOSZT : "klasyfikuje (1:N)"
+    D_DATA ||--o{ F_KOSZT : "data wydatku (1:N)"
+    D_BRANZA ||--o{ D_PRZEDSIEBIORCA : "obejmuje (1:N)"
+    D_BRANZA ||--o{ D_KONTRAHENT : "obejmuje (1:N)"
+    D_MIASTO ||--o{ D_PRZEDSIEBIORCA : "jest siedzibą (1:N)"
+    D_MIASTO ||--o{ D_KONTRAHENT : "jest siedzibą (1:N)"
+    D_FORMA_OPODATKOWANIA ||--o{ D_PRZEDSIEBIORCA : "dotyczy (1:N)"
+    D_MIESIAC ||--o{ D_DATA : "zawiera dni (1:N)"
+    D_GRUPA_KOSZTU ||--o{ D_KATEGORIA_KOSZTU : "grupuje (1:N)"
+
+    D_BRANZA {
+        int ID_BRANZY PK
+        string NAZWA
+    }
+    D_MIASTO {
+        int ID_MIASTA PK
+        string NAZWA
+        string WOJEWODZTWO
+    }
+    D_FORMA_OPODATKOWANIA {
+        int ID_FORMY PK
+        string NAZWA
+    }
+    D_MIESIAC {
+        int ID_MIESIACA PK
+        int NUMER_MIESIACA
+        string NAZWA_MIESIACA
+        int KWARTAL
+        int ROK
+    }
+    D_GRUPA_KOSZTU {
+        int ID_GRUPY PK
+        string NAZWA
+    }
+    D_DATA {
+        int ID_DATY PK
+        date DATA
+        int DZIEN
+        string DZIEN_TYGODNIA
+        int ID_MIESIACA FK
+    }
+    D_PRZEDSIEBIORCA {
+        int ID_PRZEDSIEBIORCY PK
+        string KOD_ZRODLOWY
+        string NAZWA
+        int ID_BRANZY FK
+        int ID_FORMY FK
+        int ID_MIASTA FK
+    }
+    D_KONTRAHENT {
+        int ID_KONTRAHENTA PK
+        string NIP
+        string NAZWA
+        int ID_BRANZY FK
+        int ID_MIASTA FK
+    }
+    D_KATEGORIA_KOSZTU {
+        int ID_KATEGORII PK
+        string NAZWA
+        int ID_GRUPY FK
+    }
+    F_FAKTURA {
+        int ID_FAKTURY PK
+        string NUMER_FAKTURY
+        int ID_PRZEDSIEBIORCY FK
+        int ID_KONTRAHENTA FK
+        int ID_DATY_WYSTAWIENIA FK
+        int ID_DATY_TERMINU FK
+        int ID_DATY_ZAPLATY FK
+        decimal KWOTA_NETTO
+        decimal KWOTA_VAT
+        decimal KWOTA_BRUTTO
+        int DNI_OPOZNIENIA
+        int CZY_PO_TERMINIE
+    }
+    F_KOSZT {
+        int ID_KOSZTU PK
+        string NUMER_DOKUMENTU
+        int ID_PRZEDSIEBIORCY FK
+        int ID_KATEGORII FK
+        int ID_DATY FK
+        decimal KWOTA_NETTO
+        decimal KWOTA_VAT
+        decimal KWOTA_BRUTTO
+    }

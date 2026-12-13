@@ -1,0 +1,5 @@
+# Dane i wyniki powstaja z kodu, wiec nie trzymamy ich w repozytorium.
+dane/
+wyniki/
+__pycache__/
+.venv/

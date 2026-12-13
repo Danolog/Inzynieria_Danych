@@ -1,0 +1,11 @@
+# Baza danych projektu. Uruchomienie: docker compose up -d
+# Zatrzymanie i usuniecie bazy: docker compose down
+services:
+  baza:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: student
+      POSTGRES_PASSWORD: student
+      POSTGRES_DB: hurtownia
+    ports:
+      - "5434:5432"
